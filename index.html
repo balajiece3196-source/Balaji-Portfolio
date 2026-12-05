@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Balaji J — Front-end Developer</title>
+<meta name="description" content="Portfolio of Balaji J, front-end developer working with HTML5, CSS3, JavaScript, React and WordPress.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F1F4F8; --ink:#14181F; --muted:#586174; --cobalt:#2446F2; --signal:#FFD43B; --line:#D5DBE5; --white:#fff;
+  --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--paper:#10141B; --ink:#EEF1F6; --muted:#9AA4B6; --cobalt:#7C93FF; --line:#262D3A; --white:#171C26}
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font:17px/1.65 var(--body);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--cobalt);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+header.top{display:flex;justify-content:space-between;align-items:center;padding:22px 0}
+.logo{font:800 1.25rem var(--display);text-decoration:none;letter-spacing:-.02em}
+nav a{margin-left:22px;text-decoration:none;color:var(--muted);font-weight:500;font-size:.95rem}
+nav a:hover{color:var(--ink)}
+h1,h2,h3{font-family:var(--display);line-height:1.05;letter-spacing:-.025em}
+/* hero */
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center;padding:56px 0 88px}
+.hero h1{font-size:clamp(2.8rem,6.4vw,5.2rem);font-weight:800}
+.hero h1 span{display:block;color:var(--cobalt)}
+.hero p.lead{margin:24px 0 32px;max-width:34ch;font-size:1.2rem;color:var(--muted)}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:13px 22px;border-radius:999px;font-weight:500;text-decoration:none;border:2px solid var(--ink)}
+.btn.primary{background:var(--ink);color:var(--paper)}
+.btn:hover{background:var(--signal);border-color:var(--signal);color:#14181F}
+/* resize demo */
+.demo{background:var(--white);border:2px solid var(--ink);border-radius:18px;padding:18px}
+.demo-head{display:flex;justify-content:space-between;align-items:baseline;font-size:.9rem;color:var(--muted);margin-bottom:12px}
+.demo-head b{color:var(--ink);font-family:var(--display);font-size:1.05rem}
+.stage{background:repeating-linear-gradient(45deg,transparent 0 8px,var(--line) 8px 9px);border-radius:10px;padding:14px;min-height:300px;overflow:hidden}
+.frame{container-type:inline-size;width:var(--w,100%);max-width:100%;background:var(--paper);border:1.5px solid var(--ink);border-radius:8px;overflow:hidden;margin:0 auto}
+.mini{display:grid;gap:10px;padding:12px;grid-template-columns:1fr}
+.mini .bar{height:12px;border-radius:6px;background:var(--ink);width:40%}
+.mini .blk{height:54px;border-radius:6px;background:var(--line)}
+.mini .blk:nth-child(2){background:var(--cobalt)}
+.mini .blk:nth-child(3){background:var(--signal)}
+@container (min-width:300px){.mini{grid-template-columns:1fr 1fr}.mini .bar{grid-column:1/-1}}
+@container (min-width:440px){.mini{grid-template-columns:repeat(3,1fr)}.mini .blk{height:96px}}
+.demo label{display:block;margin-top:14px;font-size:.9rem;color:var(--muted)}
+input[type=range]{width:100%;accent-color:var(--cobalt);margin-top:6px}
+/* sections */
+section{padding:72px 0;border-top:2px solid var(--ink)}
+section>.wrap>h2{font-size:clamp(2rem,4vw,3rem);margin-bottom:36px;font-weight:700}
+.two{display:grid;grid-template-columns:1fr 1.4fr;gap:48px}
+.about p+p{margin-top:16px}
+.about p{max-width:60ch}
+.facts{list-style:none;padding:0;display:grid;gap:14px;align-content:start}
+.facts li{padding-bottom:14px;border-bottom:1px solid var(--line)}
+.facts b{display:block;font-family:var(--display);font-size:1.5rem;letter-spacing:-.02em}
+.facts span{color:var(--muted);font-size:.95rem}
+/* timeline */
+.tl{list-style:none;padding:0;margin-left:7px;border-left:2px solid var(--ink)}
+.tl li{position:relative;padding:0 0 34px 32px}
+.tl li::before{content:"";position:absolute;left:-9px;top:8px;width:16px;height:16px;border-radius:50%;background:var(--paper);border:3px solid var(--ink)}
+.tl li.now::before{background:var(--signal)}
+.tl h3{font-size:1.4rem;font-weight:700}
+.tl .where{color:var(--muted)}
+.tl time{display:block;font-size:.9rem;color:var(--cobalt);font-weight:500;margin-top:2px}
+.tl li.now time{color:var(--ink)}
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(2,1fr);gap:0 48px}
+.skills div{padding:22px 0;border-bottom:1px solid var(--line)}
+.skills h3{font-size:1.3rem;margin-bottom:6px}
+.skills p{color:var(--muted);max-width:44ch}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:36px}
+.tags span{padding:7px 14px;border:1.5px solid var(--ink);border-radius:999px;font-size:.92rem;font-weight:500}
+.tags span:nth-child(3n+1){background:var(--signal);color:#14181F;border-color:var(--signal)}
+/* education */
+.edu{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+.edu h3{font-size:1.15rem;margin-bottom:8px}
+.edu p{color:var(--muted)}
+/* contact */
+.contact{background:var(--ink);color:var(--paper);border-top:0}
+.contact h2{font-size:clamp(2.4rem,6vw,4.6rem)!important;max-width:14ch}
+.contact .links{display:grid;gap:10px;margin-top:8px;font-size:1.15rem}
+.contact a{text-decoration:none;border-bottom:2px solid var(--signal);width:fit-content}
+.contact a:hover{background:var(--signal);color:#14181F}
+.contact :focus-visible{outline-color:var(--signal)}
+footer{background:var(--ink);color:var(--muted);padding:0 0 32px;font-size:.88rem}
+@media (max-width:820px){
+  .hero,.two,.skills,.edu{grid-template-columns:1fr}
+  .hero{padding-bottom:56px;gap:36px}
+  nav a{margin-left:14px}
+  .skills{gap:0}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="logo" href="#top">Balaji J</a>
+    <nav aria-label="Main"><a href="#about">About</a><a href="#work">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
+  </header>
+
+  <main id="top">
+    <div class="hero">
+      <div>
+        <h1>Balaji J<span>builds sites that fit every screen.</span></h1>
+        <p class="lead">Front-end developer with 3+ years in HTML5, CSS3, JavaScript, React and WordPress.</p>
+        <div class="btns">
+          <a class="btn primary" href="#contact">Get in touch</a>
+          <a class="btn" href="#work">See experience</a>
+        </div>
+      </div>
+      <div class="demo" aria-label="Responsive layout demo">
+        <div class="demo-head"><span>Drag to resize this layout</span><b id="px">480px</b></div>
+        <div class="stage"><div class="frame" id="frame"><div class="mini" aria-hidden="true"><div class="bar"></div><div class="blk"></div><div class="blk"></div><div class="blk"></div></div></div></div>
+        <label for="w">Viewport width
+          <input type="range" id="w" min="200" max="520" value="480" step="1">
+        </label>
+      </div>
+    </div>
+  </main>
+</div>
+
+<section id="about"><div class="wrap two about">
+  <div><h2>About</h2></div>
+  <div style="display:grid;gap:32px">
+    <div>
+      <p>I'm a web developer based in Bangalore. I turn designs into clean, responsive pages with semantic HTML and CSS, add interaction with JavaScript and jQuery, and build component-based interfaces in React.</p>
+      <p>I also manage WordPress sites end to end: content, SEO-friendly structure, routine updates and backups. I use Adobe Photoshop for image editing and design work, and test pages across browsers and devices before they ship.</p>
+    </div>
+    <ul class="facts">
+      <li><b>3+ years</b><span>building and maintaining websites</span></li>
+      <li><b>Best Employee, 2022</b><span>awarded at 123 Total Web Solutions</span></li>
+    </ul>
+  </div>
+</div></section>
+
+<section id="work"><div class="wrap">
+  <h2>Experience</h2>
+  <ol class="tl">
+    <li class="now"><h3>Web Developer</h3><div class="where">D2V Software Solutions Pvt Ltd, Bangalore</div><time>Dec 2023 – present</time></li>
+    <li><h3>Frontend Developer</h3><div class="where">MindGee Technologies, Bangalore</div><time>Jul 2023 – Dec 2023</time></li>
+    <li><h3>React JS Developer Intern</h3><div class="where">Infoem Software Solutions, Namakkal</div><time>Jan 2023 – Jun 2023</time></li>
+    <li><h3>Frontend Developer</h3><div class="where">123 Total Web Solutions, Coimbatore</div><time>Dec 2020 – Jan 2023</time></li>
+    <li><h3>Customer Support Executive</h3><div class="where">Elcamino Software Solutions, Bangalore</div><time>Nov 2018 – Jul 2019</time></li>
+  </ol>
+</div></section>
+
+<section id="skills"><div class="wrap">
+  <h2>What I do</h2>
+  <div class="skills">
+    <div><h3>Responsive interfaces</h3><p>Semantic HTML5, CSS3 and media queries so pages look right on phones, tablets and desktops.</p></div>
+    <div><h3>Interactivity</h3><p>JavaScript and jQuery for sliders, dynamic content and other client-side behavior, plus React applications.</p></div>
+    <div><h3>WordPress</h3><p>Posts, pages and media management, SEO-friendly URLs and content, security best practices, updates and backups.</p></div>
+    <div><h3>Quality and speed</h3><p>Cross-browser testing, image optimization, minification and lazy loading for faster load times.</p></div>
+  </div>
+  <div class="tags" aria-label="Technologies">
+    <span>HTML5</span><span>CSS3</span><span>Bootstrap</span><span>JavaScript</span><span>jQuery</span><span>React JS</span><span>WordPress</span><span>Photoshop</span><span>C / C++</span><span>VS Code</span><span>Sublime Text</span>
+  </div>
+</div></section>
+
+<section id="education"><div class="wrap">
+  <h2>Education and recognition</h2>
+  <div class="edu">
+    <div><h3>B.E. Electronics and Communication Engineering</h3><p>K.S. Rangasamy College of Technology, Tiruchengode, Namakkal</p></div>
+    <div><h3>Certifications</h3><p>Web Design and Development<br>Networking</p></div>
+    <div><h3>Award</h3><p>Best Employee, 2022, 123 Total Web Solutions</p></div>
+  </div>
+</div></section>
+
+<section id="contact" class="contact"><div class="wrap two">
+  <h2>Let's build something.</h2>
+  <div class="links">
+    <a href="mailto:balajinkl96@gmail.com">balajinkl96@gmail.com</a>
+    <a href="tel:+919487207272">+91 94872 07272</a>
+    <a href="https://www.linkedin.com/in/balaji-j-86b58215a/" target="_blank" rel="noopener">LinkedIn profile</a>
+  </div>
+</div></section>
+<footer><div class="wrap">© <span id="yr">2026</span> Balaji J</div></footer>
+
+<script>
+(function(){
+  var r=document.getElementById('w'),f=document.getElementById('frame'),p=document.getElementById('px');
+  function set(){f.style.setProperty('--w',r.value+'px');p.textContent=r.value+'px'}
+  r.addEventListener('input',set);set();
+  document.getElementById('yr').textContent=new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
